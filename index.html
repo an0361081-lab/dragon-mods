@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAGON MODS | مودات ماين كرافت جافا وبيدروك</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #222d40;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --java: #f97316;
+      --bedrock: #22c55e;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      padding: 28px 16px;
+      text-align: center;
+      background: linear-gradient(180deg, #111927 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; color: var(--accent); letter-spacing: 1px; }
+    p.sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .controls {
+      max-width: 900px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    input[type="search"] {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+    .btn-filter {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-filter.active { background: var(--accent); color: #06101d; border-color: var(--accent); }
+    .grid {
+      max-width: 900px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .java { background: rgba(249, 115, 22, 0.15); color: var(--java); border: 1px solid var(--java); }
+    .bedrock { background: rgba(34, 197, 94, 0.15); color: var(--bedrock); border: 1px solid var(--bedrock); }
+    .card h3 { margin: 6px 0 4px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .meta { font-size: 0.8rem; color: var(--muted); }
+    .download {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #06101d;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DRAGON MODS</h1>
+    <p class="sub">مكتبة مودات وإضافات ماين كرافت — Java & Bedrock Edition</p>
+  </header>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="ابحث عن اسم المود..." />
+    <button class="btn-filter active" data-filter="all">الكل</button>
+    <button class="btn-filter" data-filter="java">Java</button>
+    <button class="btn-filter" data-filter="bedrock">Bedrock</button>
+  </div>
+
+  <main class="grid" id="mods-list"></main>
+
+  <footer>© 2026 DRAGON MODS — جميع الحقوق محفوظة</footer>
+
+  <script>
+    const mods = [
+      {
+        title: "Sodium Performance (Java)",
+        edition: "java",
+        version: "1.21.11 • Fabric",
+        desc: "مود تحسين الفريمات وتسريع الأداء بشكل كبير على ماين كرافت جافا.",
+        link: "#"
+      },
+      {
+        title: "Waystones Add-on (Bedrock)",
+        edition: "bedrock",
+        version: "1.21+ • MCAddon",
+        desc: "إضافة أحجار الانتقال السريع بين المناطق في عالم البيدروك.",
+        link: "#"
+      },
+      {
+        title: "LifeSteal Hearts Pack",
+        edition: "java",
+        version: "1.21.11 • Fabric / Server",
+        desc: "نظام سرقة القلوب عند قتل اللاعبين للسيرفرات والتحديات.",
+        link: "#"
+      }
+    ];
+
+    const listEl = document.getElementById("mods-list");
+    const searchEl = document.getElementById("search");
+    const filterBtns = document.querySelectorAll(".btn-filter");
+    let currentFilter = "all";
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      listEl.innerHTML = "";
+      mods
+        .filter(m =>
+          
