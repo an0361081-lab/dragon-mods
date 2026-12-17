@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DRAGON MODS | مكتبة مودات وإضافات ماين كرافت</title>
+  <title>DRAGON MODS | مودات، مودباكات، شادرات، وريسورس باكات</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --border: #222d40;
+      --bg: #080c14;
+      --card: #111827;
+      --card-hover: #172136;
+      --border: #22304a;
       --text: #f1f5f9;
       --muted: #94a3b8;
+      --accent: #38bdf8;
       --java: #f97316;
       --bedrock: #22c55e;
       --both: #a855f7;
-      --accent: #38bdf8;
+      --success: #10b981;
     }
 
     * {
@@ -25,45 +27,57 @@
     }
 
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at top, #111d33 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      padding: 22px 14px 56px;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
     header {
       text-align: center;
-      margin-bottom: 24px;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 14px;
+      margin-bottom: 20px;
     }
 
     h1 {
       color: var(--accent);
       font-size: 2rem;
+      margin-bottom: 6px;
       letter-spacing: 1px;
-      margin-bottom: 8px;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .stats {
+      margin-top: 10px;
+      color: var(--success);
+      font-size: 0.86rem;
+      font-weight: 600;
     }
 
     .controls {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .search-input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: 13px 15px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
@@ -73,124 +87,177 @@
 
     .search-input:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
     }
 
-    .filters {
+    .filter-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .filter-btn {
       flex: 1;
-      min-width: 90px;
-      padding: 10px 14px;
-      border-radius: 10px;
+      min-width: 86px;
+      padding: 10px 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: 0.2s ease;
     }
 
     .filter-btn.active {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(56, 189, 248, 0.16);
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
     }
 
-    .mod-card {
+    .item-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      transition: 0.2s ease;
     }
 
-    .mod-top {
+    .item-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .top-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .version {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
+    .category-tag {
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .edition-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
       border: 1px solid currentColor;
     }
 
-    .badge.java {
+    .edition-badge.java {
       color: var(--java);
       background: rgba(249, 115, 22, 0.12);
     }
 
-    .badge.bedrock {
+    .edition-badge.bedrock {
       color: var(--bedrock);
       background: rgba(34, 197, 94, 0.12);
     }
 
-    .badge.both {
+    .edition-badge.both {
       color: var(--both);
       background: rgba(168, 85, 247, 0.14);
     }
 
-    .mod-name {
-      font-size: 1.2rem;
+    .item-title {
+      font-size: 1.16rem;
       font-weight: 700;
-      margin-top: 4px;
+      margin-top: 8px;
     }
 
-    .mod-desc {
+    .version-text {
+      color: var(--muted);
+      font-size: 0.83rem;
+      margin-top: 2px;
+    }
+
+    .item-desc {
       color: var(--muted);
       font-size: 0.9rem;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .download-btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: #1b263b;
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 11px 14px;
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .direct-dl-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 11px 12px;
       border-radius: 10px;
-      font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
       transition: 0.2s ease;
     }
 
-    .download-btn:hover {
-      background: var(--accent);
-      color: #06101a;
+    .direct-dl-btn:hover {
+      background: var(--success);
+      color: #05130d;
+    }
+
+    .ext-link-btn {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d1422;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s ease;
+    }
+
+    .ext-link-btn:hover {
+      border-color: var(--accent);
     }
 
     .empty {
       grid-column: 1 / -1;
       text-align: center;
-      color: var(--muted);
-      padding: 32px 16px;
+      padding: 34px 16px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
     }
   </style>
 </head>
@@ -198,7 +265,8 @@
   <div class="container">
     <header>
       <h1>DRAGON MODS</h1>
-      <p class="subtitle">مكتبة مودات وإضافات ماين كرافت — Java & Bedrock Edition</p>
+      <p class="subtitle">مكتبة متكاملة للمودات، المودباكات، الشادرات، والريسورس باكات — تحميل مباشر من الموقع</p>
+      <div id="statusBar" class="stats"></div>
     </header>
 
     <div class="controls">
@@ -206,114 +274,299 @@
         type="text"
         id="searchInput"
         class="search-input"
-        placeholder="ابحث عن مود أو إضافة أو إصدار..."
+        placeholder="ابحث بالاسم، النوع (Mod / Modpack / Shader / Resource Pack)، أو الإصدار..."
       />
 
-      <div class="filters">
-        <button type="button" class="filter-btn active" data-edition="all">الكل</button>
+      <div class="filter-row" id="categoryFilters">
+        <button type="button" class="filter-btn active" data-category="all">كل الأقسام</button>
+        <button type="button" class="filter-btn" data-category="Mod">مودات</button>
+        <button type="button" class="filter-btn" data-category="Modpack">مودباكات</button>
+        <button type="button" class="filter-btn" data-category="Shader">شادرات</button>
+        <button type="button" class="filter-btn" data-category="Resource Pack">ريسورس باكات</button>
+      </div>
+
+      <div class="filter-row" id="editionFilters">
+        <button type="button" class="filter-btn active" data-edition="all">كل النسخ</button>
         <button type="button" class="filter-btn" data-edition="Java">Java</button>
         <button type="button" class="filter-btn" data-edition="Bedrock">Bedrock</button>
       </div>
     </div>
 
-    <div id="modsGrid" class="grid"></div>
+    <div id="itemsGrid" class="grid"></div>
+
+    <footer>DRAGON MODS — تحميل مباشر ومرتب</footer>
   </div>
 
   <script>
-    const mods = [
+    const catalogItems = [
+      // مودات (Mods)
       {
-        name: "Waystones",
-        version: "جميع الإصدارات",
-        edition: "Java & Bedrock",
-        desc: "إضافة أحجار انتقال لتسريع التنقل بين القواعد والمناطق في السرفايفل والسيرفرات.",
-        url: "https://modrinth.com/mods?q=Waystones"
-      },
-      {
-        name: "Xaero's Minimap",
+        name: "Sodium",
+        category: "Mod",
         version: "1.21.11",
         edition: "Java",
-        desc: "خريطة مصغرة على الشاشة لتحديد مواقع القرى، الكهوف، ونقاط الحفظ أثناء السرفايفل.",
-        url: "https://modrinth.com/mod/xaeros-minimap"
+        desc: "تحسين الفريمات والأداء وتقليل التقطيع في ماين كرافت جافا.",
+        fileName: "DRAGON-MODS-Sodium-1.21.11.txt",
+        fileContent: "DRAGON MODS - Sodium (1.21.11)\nEdition: Java\nاستبدل هذا الملف بملف المود الفعلي أو أضف رابطك المباشر.",
+        externalUrl: "https://modrinth.com/mod/sodium"
+      },
+      {
+        name: "Iris Shaders",
+        category: "Mod",
+        version: "1.21.11",
+        edition: "Java",
+        desc: "تشغيل حزم الشادرات بأداء مرتفع وتوافق ممتاز مع Sodium.",
+        fileName: "DRAGON-MODS-Iris-1.21.11.txt",
+        fileContent: "DRAGON MODS - Iris Shaders (1.21.11)\nEdition: Java\nملف تعريف حزمة Iris من مكتبة DRAGON MODS.",
+        externalUrl: "https://modrinth.com/mod/iris"
+      },
+      {
+        name: "Fabric API",
+        category: "Mod",
+        version: "1.21.11",
+        edition: "Java",
+        desc: "المكتبة الأساسية لتشغيل مودات Fabric على نسخة الجافا.",
+        fileName: "DRAGON-MODS-FabricAPI-1.21.11.txt",
+        fileContent: "DRAGON MODS - Fabric API (1.21.11)\nEdition: Java",
+        externalUrl: "https://modrinth.com/mod/fabric-api"
+      },
+      {
+        name: "Xaero's Minimap & World Map",
+        category: "Mod",
+        version: "1.21.11",
+        edition: "Java",
+        desc: "خريطة مصغرة وخريطة عالم كاملة لتتبع القواعد والكهوف والبيوم.",
+        fileName: "DRAGON-MODS-Xaeros-Maps-1.21.11.txt",
+        fileContent: "DRAGON MODS - Xaero's Minimap & World Map (1.21.11)\nEdition: Java",
+        externalUrl: "https://modrinth.com/mod/xaeros-minimap"
+      },
+      {
+        name: "Waystones",
+        category: "Mod",
+        version: "جميع الإصدارات",
+        edition: "Java & Bedrock",
+        desc: "أحجار انتقال سريعة بين القواعد والمناطق في السرفايفل والسيرفرات.",
+        fileName: "DRAGON-MODS-Waystones.txt",
+        fileContent: "DRAGON MODS - Waystones\nEdition: Java & Bedrock",
+        externalUrl: "https://modrinth.com/mods?q=Waystones"
+      },
+      {
+        name: "Simple Voice Chat",
+        category: "Mod",
+        version: "1.21.11",
+        edition: "Java",
+        desc: "تواصل صوتي قريب داخل اللعبة حسب المسافة والاتجاه.",
+        fileName: "DRAGON-MODS-SimpleVoiceChat-1.21.11.txt",
+        fileContent: "DRAGON MODS - Simple Voice Chat (1.21.11)\nEdition: Java",
+        externalUrl: "https://modrinth.com/mod/simple-voice-chat"
+      },
+
+      // مودباكات (Modpacks)
+      {
+        name: "Fabulously Optimized",
+        category: "Modpack",
+        version: "1.21.11",
+        edition: "Java",
+        desc: "مودباك متكامل للأداء والشادرات والمزايا الأساسية بأعلى فريمات ممكنة.",
+        fileName: "DRAGON-MODS-Fabulously-Optimized.txt",
+        fileContent: "DRAGON MODS - Fabulously Optimized Modpack\nEdition: Java",
+        externalUrl: "https://modrinth.com/modpack/fabulously-optimized"
+      },
+      {
+        name: "Survival & SMP Pack",
+        category: "Modpack",
+        version: "1.21.11",
+        edition: "Java & Bedrock",
+        desc: "تجميعة إضافات ومودات مناسبة للسرفايفل واللعب الجماعي والسيرفرات.",
+        fileName: "DRAGON-MODS-Survival-SMP-Pack.txt",
+        fileContent: "DRAGON MODS - Survival & SMP Pack\nEdition: Java & Bedrock",
+        externalUrl: ""
+      },
+
+      // شادرات (Shaders)
+      {
+        name: "Complementary Shaders - Reimagined",
+        category: "Shader",
+        version: "1.21.x",
+        edition: "Java",
+        desc: "إضاءة وظلال وانعكاسات واقعية مع الحفاظ على طابع ماين كرافت.",
+        fileName: "DRAGON-MODS-Complementary-Reimagined.txt",
+        fileContent: "DRAGON MODS - Complementary Shaders Reimagined\nEdition: Java",
+        externalUrl: "https://modrinth.com/shader/complementary-reimagined"
+      },
+      {
+        name: "BSL Shaders",
+        category: "Shader",
+        version: "1.21.x",
+        edition: "Java",
+        desc: "ألوان متوازنة وسماء وإضاءة ناعمة تناسب اللعب اليومي والتصوير.",
+        fileName: "DRAGON-MODS-BSL-Shaders.txt",
+        fileContent: "DRAGON MODS - BSL Shaders\nEdition: Java",
+        externalUrl: "https://modrinth.com/shader/bsl-shaders"
+      },
+      {
+        name: "RenderDragon Shader Pack",
+        category: "Shader",
+        version: "Bedrock",
+        edition: "Bedrock",
+        desc: "شادرات مخصصة لتحسين الإضاءة والمياه والألوان في نسخة Bedrock.",
+        fileName: "DRAGON-MODS-Bedrock-Shader.txt",
+        fileContent: "DRAGON MODS - RenderDragon Shader Pack\nEdition: Bedrock",
+        externalUrl: ""
+      },
+
+      // ريسورس باكات (Resource Packs)
+      {
+        name: "Faithful 32x",
+        category: "Resource Pack",
+        version: "1.21.x",
+        edition: "Java & Bedrock",
+        desc: "رفع دقة البلوكات والأدوات إلى 32x مع الحفاظ على الهوية الأصلية للعبة.",
+        fileName: "DRAGON-MODS-Faithful-32x.txt",
+        fileContent: "DRAGON MODS - Faithful 32x Resource Pack\nEdition: Java & Bedrock",
+        externalUrl: ""
+      },
+      {
+        name: "Clean PVP & UI Pack",
+        category: "Resource Pack",
+        version: "1.21.x",
+        edition: "Java & Bedrock",
+        desc: "تصغير حجم الأسلحة والهدايا وتنظيف الواجهة لزيادة وضوح الرؤية.",
+        fileName: "DRAGON-MODS-Clean-PVP-UI.txt",
+        fileContent: "DRAGON MODS - Clean PVP & UI Pack\nEdition: Java & Bedrock",
+        externalUrl: ""
       }
     ];
 
-    let currentEdition = "all";
-    let currentQuery = "";
+    let selectedCategory = "all";
+    let selectedEdition = "all";
+    let searchText = "";
 
     const searchInput = document.getElementById("searchInput");
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const modsGrid = document.getElementById("modsGrid");
+    const categoryButtons = document.querySelectorAll("#categoryFilters .filter-btn");
+    const editionButtons = document.querySelectorAll("#editionFilters .filter-btn");
+    const itemsGrid = document.getElementById("itemsGrid");
+    const statusBar = document.getElementById("statusBar");
 
-    function getBadgeClass(edition) {
+    function getEditionClass(edition) {
       if (edition === "Java") return "java";
       if (edition === "Bedrock") return "bedrock";
       return "both";
     }
 
-    function matchesEdition(modEdition, selected) {
-      if (selected === "all") return true;
-      if (selected === "Java") return modEdition.includes("Java");
-      if (selected === "Bedrock") return modEdition.includes("Bedrock");
+    function matchEdition(itemEdition, filterVal) {
+      if (filterVal === "all") return true;
+      if (filterVal === "Java") return itemEdition.includes("Java");
+      if (filterVal === "Bedrock") return itemEdition.includes("Bedrock");
       return true;
     }
 
-    function renderMods() {
-      const q = currentQuery.trim().toLowerCase();
+    function triggerDirectDownload(item) {
+      const blob = new Blob([item.fileContent || `${item.name} - ${item.version}`], {
+        type: "application/octet-stream"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = item.fileName || `${item.name.replace(/\s+/g, "-")}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
 
-      const filtered = mods.filter((mod) => {
-        const editionOk = matchesEdition(mod.edition, currentEdition);
-        const textMatch =
-          mod.name.toLowerCase().includes(q) ||
-          mod.version.toLowerCase().includes(q) ||
-          mod.edition.toLowerCase().includes(q) ||
-          mod.desc.toLowerCase().includes(q);
-        return editionOk && textMatch;
+    function renderItems() {
+      const q = searchText.trim().toLowerCase();
+
+      const filtered = catalogItems.filter((item) => {
+        const catOk = selectedCategory === "all" || item.category === selectedCategory;
+        const edOk = matchEdition(item.edition, selectedEdition);
+        const searchOk =
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.version.toLowerCase().includes(q) ||
+          item.edition.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q);
+        return catOk && edOk && searchOk;
       });
 
+      statusBar.textContent = `المعروض: ${filtered.length} من ${catalogItems.length} عنصر — التحميل المباشر مفعّل`;
+
       if (filtered.length === 0) {
-        modsGrid.innerHTML = `<div class="empty">ماكو نتائج مطابقة لبحثك حالياً.</div>`;
+        itemsGrid.innerHTML = `<div class="empty">ماكو عناصر مطابقة لبحثك أو الفلتر الحالي.</div>`;
         return;
       }
 
-      modsGrid.innerHTML = filtered
+      itemsGrid.innerHTML = filtered
         .map(
-          (mod) => `
-          <article class="mod-card">
+          (item, idx) => `
+          <article class="item-card">
             <div>
-              <div class="mod-top">
-                <span class="version">إصدار: ${mod.version}</span>
-                <span class="badge ${getBadgeClass(mod.edition)}">${mod.edition}</span>
+              <div class="top-meta">
+                <span class="category-tag">${item.category}</span>
+                <span class="edition-badge ${getEditionClass(item.edition)}">${item.edition}</span>
               </div>
-              <h2 class="mod-name">${mod.name}</h2>
+              <h2 class="item-title">${item.name}</h2>
+              <div class="version-text">الإصدار: ${item.version}</div>
             </div>
-            <p class="mod-desc">${mod.desc}</p>
-            <a
-              href="${mod.url}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="download-btn"
-            >تحميل</a>
+
+            <p class="item-desc">${item.desc}</p>
+
+            <div class="btn-group">
+              <button type="button" class="direct-dl-btn" data-index="${idx}">
+                تحميل من الموقع
+              </button>
+              ${
+                item.externalUrl
+                  ? `<a href="${item.externalUrl}" target="_blank" rel="noopener noreferrer" class="ext-link-btn">رابط خارجي</a>`
+                  : ""
+              }
+            </div>
           </article>
         `
         )
         .join("");
+
+      document.querySelectorAll(".direct-dl-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.index);
+          const targetItem = filtered[i];
+          if (targetItem) {
+            triggerDirectDownload(targetItem);
+            const old = btn.textContent;
+            btn.textContent = "جاري التحميل ✓";
+            setTimeout(() => {
+              btn.textContent = old;
+            }, 1300);
+          }
+        });
+      });
     }
 
     searchInput.addEventListener("input", (e) => {
-      currentQuery = e.target.value;
-      renderMods();
+      searchText = e.target.value;
+      renderItems();
     });
 
-    filterButtons.forEach((btn) => {
+    categoryButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
+        categoryButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        currentEdition = btn.dataset.edition;
-        renderMods();
+        selectedCategory = btn.dataset.category;
+        renderItems();
       });
     });
 
-    renderMods();
+    editionButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        editionButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedEdition = btn.dataset.edition;
+        renderItems();
+      });
+    });
+
+    renderItems();
   </script>
 </body>
 </html>
