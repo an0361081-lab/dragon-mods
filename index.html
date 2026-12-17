@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DRAGON MODS | مودات، مودباكات، شادرات، وريسورس باكات</title>
+  <title>DRAGON MODS | مكتبة ماين كرافت ومجتمع النشر</title>
   <style>
     :root {
       --bg: #080c14;
@@ -17,6 +17,7 @@
       --bedrock: #22c55e;
       --both: #a855f7;
       --success: #10b981;
+      --warn: #eab308;
     }
 
     * {
@@ -30,21 +31,21 @@
       background: radial-gradient(circle at top, #111d33 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      padding: 22px 14px 56px;
+      padding: 22px 14px 64px;
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
     }
 
     header {
       text-align: center;
-      background: rgba(17, 24, 39, 0.85);
+      background: rgba(17, 24, 39, 0.88);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     h1 {
@@ -64,7 +65,139 @@
       margin-top: 10px;
       color: var(--success);
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .toggle-submit-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .toggle-submit-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .submit-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .submit-panel.open {
+      display: block;
+    }
+
+    .submit-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b111c;
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .publish-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--success);
+      color: #04120b;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .export-btn {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      background: rgba(234, 179, 8, 0.14);
+      color: #fde047;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .export-box {
+      display: none;
+      margin-top: 12px;
+      background: #080c14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #93c5fd;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .export-box.open {
+      display: block;
     }
 
     .controls {
@@ -118,7 +251,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
       gap: 16px;
     }
 
@@ -126,11 +259,10 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
       transition: 0.2s ease;
     }
 
@@ -138,6 +270,24 @@
       transform: translateY(-2px);
       background: var(--card-hover);
       border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      background: #0b111c;
+      border-bottom: 1px solid var(--border);
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
     }
 
     .top-meta {
@@ -149,7 +299,7 @@
     }
 
     .category-tag {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent);
       background: rgba(56, 189, 248, 0.12);
@@ -159,7 +309,7 @@
     }
 
     .edition-badge {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -182,21 +332,27 @@
     }
 
     .item-title {
-      font-size: 1.16rem;
+      font-size: 1.14rem;
       font-weight: 700;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .version-text {
       color: var(--muted);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
+      margin-top: 2px;
+    }
+
+    .author-text {
+      color: #cbd5e1;
+      font-size: 0.8rem;
       margin-top: 2px;
     }
 
     .item-desc {
       color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.65;
+      font-size: 0.89rem;
+      line-height: 1.6;
     }
 
     .btn-group {
@@ -207,14 +363,14 @@
 
     .direct-dl-btn {
       flex: 1;
-      min-width: 140px;
-      padding: 11px 12px;
+      min-width: 130px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid rgba(16, 185, 129, 0.45);
       background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: 0.2s ease;
     }
@@ -225,22 +381,17 @@
     }
 
     .ext-link-btn {
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #0d1422;
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: 0.2s ease;
-    }
-
-    .ext-link-btn:hover {
-      border-color: var(--accent);
     }
 
     .empty {
@@ -265,16 +416,85 @@
   <div class="container">
     <header>
       <h1>DRAGON MODS</h1>
-      <p class="subtitle">مكتبة متكاملة للمودات، المودباكات، الشادرات، والريسورس باكات — تحميل مباشر من الموقع</p>
+      <p class="subtitle">مكتبة مودات، مودباكات، شادرات، وريسورس باكات — مع صور ونشر للمجتمع</p>
       <div id="statusBar" class="stats"></div>
     </header>
+
+    <div class="top-actions">
+      <button type="button" id="toggleSubmitBtn" class="toggle-submit-btn">
+        + انشر مودك أو إضافتك على الموقع
+      </button>
+    </div>
+
+    <section id="submitPanel" class="submit-panel">
+      <h2 class="submit-title">نشر مود / إضافة جديدة</h2>
+      <form id="addModForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="modName">اسم المود أو الإضافة *</label>
+            <input type="text" id="modName" required placeholder="مثال: Sodium أو Shader Pack" />
+          </div>
+
+          <div class="field">
+            <label for="modCategory">القسم</label>
+            <select id="modCategory">
+              <option value="Mod">مود (Mod)</option>
+              <option value="Modpack">مودباك (Modpack)</option>
+              <option value="Shader">شادر (Shader)</option>
+              <option value="Resource Pack">ريسورس باك (Resource Pack)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="modEdition">النسخة</label>
+            <select id="modEdition">
+              <option value="Java">Java</option>
+              <option value="Bedrock">Bedrock</option>
+              <option value="Java & Bedrock">Java & Bedrock</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="modVersion">الإصدار</label>
+            <input type="text" id="modVersion" value="1.21.11" placeholder="1.21.11 أو Bedrock" />
+          </div>
+
+          <div class="field">
+            <label for="modAuthor">اسم الناشر</label>
+            <input type="text" id="modAuthor" placeholder="اسمك أو لقبك" />
+          </div>
+
+          <div class="field">
+            <label for="modImage">رابط صورة المود (اختياري)</label>
+            <input type="url" id="modImage" placeholder="https://..." />
+          </div>
+
+          <div class="field">
+            <label for="modUrl">رابط التحميل المباشر (اختياري)</label>
+            <input type="url" id="modUrl" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 12px;">
+          <label for="modDesc">وصف مختصر *</label>
+          <textarea id="modDesc" required placeholder="اكتب فائدة المود أو الإضافة باختصار..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="publish-btn">نشر الآن</button>
+          <button type="button" id="exportCodeBtn" class="export-btn">توليد كود الإضافة لملف index.html</button>
+        </div>
+
+        <pre id="exportBox" class="export-box"></pre>
+      </form>
+    </section>
 
     <div class="controls">
       <input
         type="text"
         id="searchInput"
         class="search-input"
-        placeholder="ابحث بالاسم، النوع (Mod / Modpack / Shader / Resource Pack)، أو الإصدار..."
+        placeholder="ابحث بالاسم، القسم، النسخة، أو الإصدار..."
       />
 
       <div class="filter-row" id="categoryFilters">
@@ -294,20 +514,31 @@
 
     <div id="itemsGrid" class="grid"></div>
 
-    <footer>DRAGON MODS — تحميل مباشر ومرتب</footer>
+    <footer>DRAGON MODS — مكتبة وإضافات ماين كرافت</footer>
   </div>
 
   <script>
-    const catalogItems = [
-      // مودات (Mods)
+    const FALLBACK_IMAGE =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+          <rect width="600" height="300" fill="#0d1524"/>
+          <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="28" font-weight="bold">DRAGON MODS</text>
+          <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="16">Minecraft Mod & Add-on</text>
+        </svg>
+      `);
+
+    const defaultItems = [
       {
         name: "Sodium",
         category: "Mod",
         version: "1.21.11",
         edition: "Java",
+        author: "DRAGON",
+        image: "https://cdn.modrinth.com/data/AANobbMI/icon.png",
         desc: "تحسين الفريمات والأداء وتقليل التقطيع في ماين كرافت جافا.",
         fileName: "DRAGON-MODS-Sodium-1.21.11.txt",
-        fileContent: "DRAGON MODS - Sodium (1.21.11)\nEdition: Java\nاستبدل هذا الملف بملف المود الفعلي أو أضف رابطك المباشر.",
+        fileContent: "DRAGON MODS - Sodium (1.21.11)\nEdition: Java",
         externalUrl: "https://modrinth.com/mod/sodium"
       },
       {
@@ -315,9 +546,11 @@
         category: "Mod",
         version: "1.21.11",
         edition: "Java",
-        desc: "تشغيل حزم الشادرات بأداء مرتفع وتوافق ممتاز مع Sodium.",
+        author: "DRAGON",
+        image: "https://cdn.modrinth.com/data/YL57xq9U/icon.png",
+        desc: "تشغيل حزم الشادرات بأداء عالٍ وتوافق ممتاز مع Sodium.",
         fileName: "DRAGON-MODS-Iris-1.21.11.txt",
-        fileContent: "DRAGON MODS - Iris Shaders (1.21.11)\nEdition: Java\nملف تعريف حزمة Iris من مكتبة DRAGON MODS.",
+        fileContent: "DRAGON MODS - Iris Shaders (1.21.11)\nEdition: Java",
         externalUrl: "https://modrinth.com/mod/iris"
       },
       {
@@ -325,27 +558,21 @@
         category: "Mod",
         version: "1.21.11",
         edition: "Java",
+        author: "DRAGON",
+        image: "https://cdn.modrinth.com/data/P7dR8mSH/icon.png",
         desc: "المكتبة الأساسية لتشغيل مودات Fabric على نسخة الجافا.",
         fileName: "DRAGON-MODS-FabricAPI-1.21.11.txt",
         fileContent: "DRAGON MODS - Fabric API (1.21.11)\nEdition: Java",
         externalUrl: "https://modrinth.com/mod/fabric-api"
       },
       {
-        name: "Xaero's Minimap & World Map",
-        category: "Mod",
-        version: "1.21.11",
-        edition: "Java",
-        desc: "خريطة مصغرة وخريطة عالم كاملة لتتبع القواعد والكهوف والبيوم.",
-        fileName: "DRAGON-MODS-Xaeros-Maps-1.21.11.txt",
-        fileContent: "DRAGON MODS - Xaero's Minimap & World Map (1.21.11)\nEdition: Java",
-        externalUrl: "https://modrinth.com/mod/xaeros-minimap"
-      },
-      {
         name: "Waystones",
         category: "Mod",
         version: "جميع الإصدارات",
         edition: "Java & Bedrock",
-        desc: "أحجار انتقال سريعة بين القواعد والمناطق في السرفايفل والسيرفرات.",
+        author: "DRAGON",
+        image: "",
+        desc: "أحجار انتقال لتسريع التنقل بين القواعد والمناطق في السرفايفل والسيرفرات.",
         fileName: "DRAGON-MODS-Waystones.txt",
         fileContent: "DRAGON MODS - Waystones\nEdition: Java & Bedrock",
         externalUrl: "https://modrinth.com/mods?q=Waystones"
@@ -355,25 +582,129 @@
         category: "Mod",
         version: "1.21.11",
         edition: "Java",
-        desc: "تواصل صوتي قريب داخل اللعبة حسب المسافة والاتجاه.",
+        author: "DRAGON",
+        image: "https://cdn.modrinth.com/data/9eGKb6K1/icon.png",
+        desc: "دردشة صوتية قريبة داخل اللعبة حسب المسافة والاتجاه.",
         fileName: "DRAGON-MODS-SimpleVoiceChat-1.21.11.txt",
         fileContent: "DRAGON MODS - Simple Voice Chat (1.21.11)\nEdition: Java",
         externalUrl: "https://modrinth.com/mod/simple-voice-chat"
       },
-
-      // مودباكات (Modpacks)
+      {
+        name: "AppleSkin",
+        category: "Mod",
+        version: "1.21.11",
+        edition: "Java",
+        author: "DRAGON",
+        image: "https://cdn.modrinth.com/data/EsafhCzu/icon.png",
+        desc: "إظهار قيمة الجوع والإشباع بدقة عند إمساك الطعام.",
+        fileName: "DRAGON-MODS-AppleSkin-1.21.11.txt",
+        fileContent: "DRAGON MODS - AppleSkin (1.21.11)\nEdition: Java",
+        externalUrl: "https://modrinth.com/mod/appleskin"
+      },
       {
         name: "Fabulously Optimized",
         category: "Modpack",
         version: "1.21.11",
         edition: "Java",
-        desc: "مودباك متكامل للأداء والشادرات والمزايا الأساسية بأعلى فريمات ممكنة.",
+        author: "DRAGON",
+        image: "https://cdn.modrinth.com/data/1eAoo2KR/icon.png",
+        desc: "مودباك للأداء والشادرات والمزايا الأساسية بأعلى فريمات ممكنة.",
         fileName: "DRAGON-MODS-Fabulously-Optimized.txt",
         fileContent: "DRAGON MODS - Fabulously Optimized Modpack\nEdition: Java",
         externalUrl: "https://modrinth.com/modpack/fabulously-optimized"
       },
       {
-        name: "Survival & SMP Pack",
+        name: "Complementary Shaders - Reimagined",
+        category: "Shader",
+        version: "1.21.x",
+        edition: "Java",
+        author: "DRAGON",
+        image: "https://cdn.modrinth.com/data/HVnmMxH1/icon.png",
+        desc: "إضاءة وظلال وانعكاسات واقعية مع الحفاظ على طابع ماين كرافت.",
+        fileName: "DRAGON-MODS-Complementary-Reimagined.txt",
+        fileContent: "DRAGON MODS - Complementary Shaders Reimagined\nEdition: Java",
+        externalUrl: "https://modrinth.com/shader/complementary-reimagined"
+      },
+      {
+        name: "BSL Shaders",
+        category: "Shader",
+        version: "1.21.x",
+        edition: "Java",
+        author: "DRAGON",
+        image: "https://cdn.modrinth.com/data/Q1vvjHoV/icon.png",
+        desc: "ألوان متوازنة وسماء وإضاءة ناعمة تناسب اللعب والتصوير.",
+        fileName: "DRAGON-MODS-BSL-Shaders.txt",
+        fileContent: "DRAGON MODS - BSL Shaders\nEdition: Java",
+        externalUrl: "https://modrinth.com/shader/bsl-shaders"
+      },
+      {
+        name: "Faithful 32x Pack",
+        category: "Resource Pack",
+        version: "1.21.x",
+        edition: "Java & Bedrock",
+        author: "DRAGON",
+        image: "",
+        desc: "رفع دقة البلوكات والأدوات إلى 32x مع الحفاظ على الطابع الأصلي.",
+        fileName: "DRAGON-MODS-Faithful-32x.txt",
+        fileContent: "DRAGON MODS - Faithful 32x Resource Pack\nEdition: Java & Bedrock",
+        externalUrl: ""
+      }
+    ];
+
+    const STORAGE_KEY = "dragon_mods_community_v1";
+
+    function loadCommunityItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCommunityItems(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    let communityItems = loadCommunityItems();
+    let selectedCategory = "all";
+    let selectedEdition = "all";
+    let searchText = "";
+
+    const toggleSubmitBtn = document.getElementById("toggleSubmitBtn");
+    const submitPanel = document.getElementById("submitPanel");
+    const addModForm = document.getElementById("addModForm");
+    const exportCodeBtn = document.getElementById("exportCodeBtn");
+    const exportBox = document.getElementById("exportBox");
+    const searchInput = document.getElementById("searchInput");
+    const categoryButtons = document.querySelectorAll("#categoryFilters .filter-btn");
+    const editionButtons = document.querySelectorAll("#editionFilters .filter-btn");
+    const itemsGrid = document.getElementById("itemsGrid");
+    const statusBar = document.getElementById("statusBar");
+
+    toggleSubmitBtn.addEventListener("click", () => {
+      submitPanel.classList.toggle("open");
+    });
+
+    function buildObjectCode(item) {
+      return `      {
+        name: ${JSON.stringify(item.name)},
+        category: ${JSON.stringify(item.category)},
+        version: ${JSON.stringify(item.version)},
+        edition: ${JSON.stringify(item.edition)},
+        author: ${JSON.stringify(item.author || "Community")},
+        image: ${JSON.stringify(item.image || "")},
+        desc: ${JSON.stringify(item.desc)},
+        fileName: ${JSON.stringify(item.fileName)},
+        fileContent: ${JSON.stringify(item.fileContent)},
+        externalUrl: ${JSON.stringify(item.externalUrl || "")}
+      },`;
+    }
+
+    exportCodeBtnvival & SMP Pack",
         category: "Modpack",
         version: "1.21.11",
         edition: "Java & Bedrock",
