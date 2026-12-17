@@ -17,7 +17,6 @@
       --bedrock: #22c55e;
       --both: #a855f7;
       --success: #10b981;
-      --warn: #eab308;
     }
 
     * {
@@ -69,9 +68,6 @@
     }
 
     .top-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
       margin-bottom: 18px;
     }
 
@@ -85,7 +81,6 @@
       font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
     .toggle-submit-btn:hover {
@@ -372,7 +367,6 @@
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
     .direct-dl-btn:hover {
@@ -417,7 +411,7 @@
     <header>
       <h1>DRAGON MODS</h1>
       <p class="subtitle">مكتبة مودات، مودباكات، شادرات، وريسورس باكات — مع صور ونشر للمجتمع</p>
-      <div id="statusBar" class="stats"></div>
+      <div id="statusBar" class="stats">جاري تحميل المكتبة...</div>
     </header>
 
     <div class="top-actions">
@@ -451,6 +445,32 @@
               <option value="Java">Java</option>
               <option value="Bedrock">Bedrock</option>
               <option value="Java & Bedrock">Java & Bedrock</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="modVersion">الإصدار</label>
+            <input type="text" id="modVersion" value="1.21.11" placeholder="1.21.11 أو Bedrock" />
+          </div>
+
+          <div class="field">
+            <label for="modAuthor">اسم الناشر</label>
+            <input type="text" id="modAuthor" placeholder="اسمك أو لقبك" />
+          </div>
+
+          <div class="field">
+            <label for="modImage">رابط صورة المود (اختياري)</label>
+            <input type="url" id="modImage" placeholder="https://..." />
+          </div>
+
+          <div class="field">
+            <label for="modUrl">رابط التحميل المباشر (اختياري)</label>
+            <input type="url" id="modUrl" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 1
+k">Java & Bedrock</option>
             </select>
           </div>
 
