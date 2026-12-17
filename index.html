@@ -15,53 +15,100 @@
       --bedrock: #22c55e;
       --accent: #38bdf8;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header {
-      padding: 28px 16px;
-      text-align: center;
-      background: linear-gradient(180deg, #111927 0%, var(--bg) 100%);
-      border-bottom: 1px solid var(--border);
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
     }
-    h1 { margin: 0 0 8px; font-size: 1.8rem; color: var(--accent); letter-spacing: 1px; }
-    p.sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 16px 14px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--accent);
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
     .controls {
       max-width: 900px;
-      margin: 20px auto 0;
+      margin: 12px auto 24px;
       padding: 0 16px;
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
     }
+
+    .top-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
     input[type="search"] {
-      flex: 1 1 260px;
-      padding: 10px 14px;
+      flex: 1;
+      padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
+      font-size: 0.95rem;
       outline: none;
     }
-    .btn-filter {
-      padding: 10px 16px;
+
+    input[type="search"]:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      cursor: pointer;
       font-weight: 600;
+      cursor: pointer;
     }
-    .btn-filter.active { background: var(--accent); color: #06101d; border-color: var(--accent); }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #061018;
+      border-color: var(--accent);
+    }
+
     .grid {
       max-width: 900px;
-      margin: 20px auto 40px;
+      margin: 0 auto 40px;
       padding: 0 16px;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
-    .card {
+
+    .mod-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -71,82 +118,187 @@
       justify-content: space-between;
       gap: 12px;
     }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
     .badge {
-      display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      width: fit-content;
     }
-    .java { background: rgba(249, 115, 22, 0.15); color: var(--java); border: 1px solid var(--java); }
-    .bedrock { background: rgba(34, 197, 94, 0.15); color: var(--bedrock); border: 1px solid var(--bedrock); }
-    .card h3 { margin: 6px 0 4px; font-size: 1.1rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
-    .meta { font-size: 0.8rem; color: var(--muted); }
-    .download {
+
+    .badge.Java {
+      background: rgba(249, 115, 22, 0.16);
+      color: var(--java);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+    }
+
+    .badge.Bedrock {
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--bedrock);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .version {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .mod-title {
+      margin: 6px 0 4px;
+      font-size: 1.1rem;
+    }
+
+    .mod-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .download-btn {
       display: block;
       text-align: center;
       text-decoration: none;
       background: var(--accent);
-      color: #06101d;
+      color: #061018;
       font-weight: 700;
-      padding: 10px;
+      padding: 10px 14px;
       border-radius: 10px;
     }
-    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 20px 16px 32px;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>DRAGON MODS</h1>
-    <p class="sub">مكتبة مودات وإضافات ماين كرافت — Java & Bedrock Edition</p>
+    <div class="subtitle">مكتبة مودات وإضافات ماين كرافت — Java &amp; Bedrock Edition</div>
   </header>
 
-  <div class="controls">
-    <input type="search" id="search" placeholder="ابحث عن اسم المود..." />
-    <button class="btn-filter active" data-filter="all">الكل</button>
-    <button class="btn-filter" data-filter="java">Java</button>
-    <button class="btn-filter" data-filter="bedrock">Bedrock</button>
-  </div>
+  <section class="controls">
+    <div class="top-row">
+      <button class="filter-btn active" data-edition="ALL">الكل</button>
+      <input type="search" id="searchInput" placeholder="ابحث عن اسم المود..." />
+    </div>
+    <div class="filters">
+      <button class="filter-btn" data-edition="Bedrock">Bedrock</button>
+      <button class="filter-btn" data-edition="Java">Java</button>
+    </div>
+  </section>
 
-  <main class="grid" id="mods-list"></main>
+  <main class="grid" id="modsGrid"></main>
 
   <footer>© 2026 DRAGON MODS — جميع الحقوق محفوظة</footer>
 
   <script>
+    // عدّل هنا أسماء المودات، الإصدارات، الوصف، وروابط التحميل
     const mods = [
       {
-        title: "Sodium Performance (Java)",
-        edition: "java",
-        version: "1.21.11 • Fabric",
-        desc: "مود تحسين الفريمات وتسريع الأداء بشكل كبير على ماين كرافت جافا.",
-        link: "#"
+        title: "Sodium",
+        edition: "Java",
+        version: "1.21.11",
+        desc: "تحسين الفريمات والأداء بشكل كبير لنسخة الجافا.",
+        link: "https://modrinth.com/mod/sodium"
       },
       {
-        title: "Waystones Add-on (Bedrock)",
-        edition: "bedrock",
-        version: "1.21+ • MCAddon",
-        desc: "إضافة أحجار الانتقال السريع بين المناطق في عالم البيدروك.",
-        link: "#"
+        title: "Iris Shaders",
+        edition: "Java",
+        version: "1.21.11",
+        desc: "تشغيل الشيدرز بجودة عالية وسلاسة ممتازة.",
+        link: "https://modrinth.com/mod/iris"
       },
       {
-        title: "LifeSteal Hearts Pack",
-        edition: "java",
-        version: "1.21.11 • Fabric / Server",
-        desc: "نظام سرقة القلوب عند قتل اللاعبين للسيرفرات والتحديات.",
+        title: "Simple Voice Chat",
+        edition: "Java",
+        version: "1.21.11",
+        desc: "محادثة صوتية داخل اللعبة للاعبين في السيرفر.",
+        link: "https://modrinth.com/plugin/simple-voice-chat"
+      },
+      {
+        title: "Flarial Add-on",
+        edition: "Bedrock",
+        version: "Latest",
+        desc: "تحسينات واجهة وعرض معلومات اللعب لنسخة بيدروك.",
         link: "#"
       }
     ];
 
-    const listEl = document.getElementById("mods-list");
-    const searchEl = document.getElementById("search");
-    const filterBtns = document.querySelectorAll(".btn-filter");
-    let currentFilter = "all";
+    let selectedEdition = "ALL";
+    const modsGrid = document.getElementById("modsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
 
-    function render() {
-      const q = searchEl.value.trim().toLowerCase();
-      listEl.innerHTML = "";
-      mods
-        .filter(m =>
-          
+    function renderMods() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = mods.filter((mod) => {
+        const matchesEdition =
+          selectedEdition === "ALL" || mod.edition === selectedEdition;
+        const matchesSearch =
+          mod.title.toLowerCase().includes(query) ||
+          mod.desc.toLowerCase().includes(query) ||
+          mod.version.toLowerCase().includes(query);
+        return matchesEdition && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        modsGrid.innerHTML = `<div class="empty">لا توجد مودات مطابقة للبحث أو الفلترة الحالية.</div>`;
+        return;
+      }
+
+      modsGrid.innerHTML = filtered
+        .map(
+          (mod) => `
+          <article class="mod-card">
+            <div>
+              <div class="badge-row">
+                <span class="badge ${mod.edition}">${mod.edition}</span>
+                <span class="version">إصدار: ${mod.version}</span>
+              </div>
+              <h2 class="mod-title">${mod.title}</h2>
+              <p class="mod-desc">${mod.desc}</p>
+            </div>
+            <a class="download-btn" href="${mod.link}" target="_blank" rel="noopener">تحميل المود</a>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedEdition = btn.dataset.edition;
+        renderMods();
+      });
+    });
+
+    searchInput.addEventListener("input", renderMods);
+
+    renderMods();
+  </script>
+</body>
+</html>
